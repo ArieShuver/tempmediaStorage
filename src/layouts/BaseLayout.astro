@@ -24,6 +24,9 @@ import Footer from '../components/Footer.astro';
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalURL} />
+  <link rel="alternate" hreflang="he" href={canonicalURL} />
+  <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+  <meta name="author" content="משה שובר" />
   <link rel="icon" href="/brand-logo.webp" type="image/webp">
   <meta http-equiv="Content-Security-Policy" content="script-src 'self' https://www.googletagmanager.com https://*.googleadservices.com https://clarity.ms https://www.clarity.ms https://*.clarity.ms https://*.userway.org 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.userway.org; connect-src 'self' https://api.web3forms.com https://www.google.com https://*.google.com https://*.doubleclick.net https://*.google-analytics.com https://*.googleadservices.com https://clarity.ms https://www.clarity.ms https://*.clarity.ms https://*.bing.com https://*.userway.org; img-src 'self' data: https://www.google.com https://*.google.com https://*.doubleclick.net https://*.google-analytics.com https://*.googleadservices.com https://clarity.ms https://www.clarity.ms https://*.clarity.ms https://*.bing.com https://*.userway.org; font-src 'self' data: https://*.userway.org https://fonts.gstatic.com;">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -32,12 +35,12 @@ import Footer from '../components/Footer.astro';
   <meta property="og:type" content="website" />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:image" content="/main-bg.webp" />
+  <meta property="og:image" content="https://shuverinsurance.com/main-bg.webp" />
   <meta property="og:image:alt" content="משה שובר סוכן ביטוח" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image" content="/main-bg.webp" />
+  <meta name="twitter:image" content="https://shuverinsurance.com/main-bg.webp" />
   <link rel="preload" as="image" href="/hero-bg-contract.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -164,19 +167,6 @@ import Footer from '../components/Footer.astro';
     })();
   </script>
 
-  <script is:inline>
-    requestAnimationFrame(function () {
-      var s = document.querySelectorAll('section[id]'), n = document.querySelectorAll('.nav-a'), h = document.getElementById('site-header');
-      if (!h || !s.length) return; var hh = h.offsetHeight, t = false;
-      function u() {
-        var c = ''; s.forEach(function (e) { if (pageYOffset >= e.offsetTop - hh - 1) c = e.getAttribute('id') });
-        if ((innerHeight + pageYOffset) >= document.body.offsetHeight - 2) c = s[s.length - 1].getAttribute('id');
-        n.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + c) }); t = false
-      }
-      window.addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(u) } }, { passive: true }); u()
-    });
-  </script>
-
   <div id="cookie-banner" class="cookie-banner">
     <div class="cookie-content">
       <p>אנחנו משתמשים בעוגיות (Cookies) כדי לשפר את חווית הגלישה. <a href="privacy-policy">למידע נוסף</a>.</p>
@@ -184,7 +174,7 @@ import Footer from '../components/Footer.astro';
     </div>
   </div>
 
-  <script is:inline src="/script.js?v=2" defer></script>
+  <script is:inline src="/script.js?v=3" defer></script>
   <script is:inline>
     function gtag_report_conversion(url) {
       var callback = function () {
